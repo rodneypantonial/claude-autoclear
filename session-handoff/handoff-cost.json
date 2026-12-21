@@ -1,0 +1,15 @@
+{
+  "min": 120000,
+  "max": 220000,
+  "handoffTokens": 5000,
+  "pRead": 0.1,
+  "pWrite": 2,
+  "pOut": 5,
+  "lostDetail": 50000,
+  "defaultK": 20,
+  "defaultStart": 30000,
+  "minSamples": 5,
+  "bucket": 20000,
+  "staleDays": 7,
+  "remindEvery": 10
+}

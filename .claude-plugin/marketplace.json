@@ -1,0 +1,10 @@
+{
+  "name": "claude-autoclear",
+  "owner": { "name": "rodneypantonial", "url": "https://github.com/rodneypantonial" },
+  "description": "Automatic handoff and /clear for long Claude Code sessions, a context-trimming guide and a lean subagent.",
+  "plugins": [
+    { "name": "session-handoff", "source": "./session-handoff", "description": "Saves a handoff and runs /clear at a context limit or after idle time, resumes with /handoff, logs cold prompt caches." },
+    { "name": "context-trim", "source": "./context-trim", "description": "Skill: keep CLAUDE.md, memory and STATUS small so every turn costs less." },
+    { "name": "lean-agent", "source": "./lean-agent", "description": "A small subagent for one known-file job, started without CLAUDE.md." }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "name": "lean-agent",
+  "version": "0.1.0",
+  "description": "Small subagent for one known-file job",
+  "license": "MIT",
+  "author": { "name": "rodneypantonial" }
+}

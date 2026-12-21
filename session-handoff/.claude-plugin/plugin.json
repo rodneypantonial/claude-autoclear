@@ -1,0 +1,7 @@
+{
+  "name": "session-handoff",
+  "version": "0.1.0",
+  "description": "Automatic handoff, /clear and resume for long sessions",
+  "license": "MIT",
+  "author": { "name": "rodneypantonial" }
+}

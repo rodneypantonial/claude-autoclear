@@ -1,0 +1,14 @@
+{
+  "description": "Handoff files, size guard, cache-cold log and the auto-clear mod",
+  "modules": ["./auto-clear.ts"],
+  "hooks": {
+    "SessionStart": [{ "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/auto-handoff.ts\"", "timeout": 20 }] }],
+    "SessionEnd": [{ "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/auto-handoff.ts\"", "timeout": 20 }] }],
+    "Stop": [{ "hooks": [
+      { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/auto-handoff.ts\"", "timeout": 10 },
+      { "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/cache-cold-log.ts\"", "timeout": 10 }
+    ] }],
+    "PostToolUse": [{ "matcher": "CronCreate|CronDelete|ScheduleWakeup|Agent", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/auto-handoff.ts\"", "timeout": 10 }] }],
+    "PreToolUse": [{ "matcher": "Write|Edit|Bash|PowerShell", "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/handoff-size-guard.ts\"", "timeout": 10 }] }]
+  }
+}
