@@ -8,7 +8,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 
 export type Cfg = { tz: string; tzLabel: string; statusFile: string; statusCap: number; liveCap: number; statusSections: string[]; mainWarn: number; autoClearAt: number; hardLimit: number; exists: boolean };
-export const DEFAULTS: Cfg = { tz: '', tzLabel: '', statusFile: 'STATUS.md', statusCap: 12288, liveCap: 4096, statusSections: [], mainWarn: 120000, autoClearAt: 140000, hardLimit: 180000, exists: false };
+export const DEFAULTS: Cfg = { tz: '', tzLabel: '', statusFile: 'STATUS.md', statusCap: 12288, liveCap: 8192, statusSections: [], mainWarn: 120000, autoClearAt: 140000, hardLimit: 180000, exists: false };
 
 // Merge a parsed file over the defaults; a key of the wrong type keeps its default.
 export function merge(raw: unknown): Cfg {
@@ -35,7 +35,7 @@ export function stamp(d: Date, c: Cfg = loadConfig()): string {
 
 if (process.argv.includes('--self-check') && process.argv[1] && resolve(process.argv[1]) === resolve(import.meta.filename)) {
   const d = merge({ statusCap: 5, liveCap: 'x', statusSections: ['A', 3], tz: 'Asia/Manila', tzLabel: 'PHT' });
-  assert.equal(d.statusCap, 5); assert.equal(d.liveCap, 4096); assert.deepEqual(d.statusSections, ['A']); assert.ok(d.exists);
+  assert.equal(d.statusCap, 5); assert.equal(d.liveCap, 8192); assert.deepEqual(d.statusSections, ['A']); assert.ok(d.exists);
   assert.equal(stamp(new Date('2026-12-21T06:30:00Z'), d), '2026-12-21 14:30 PHT');
   assert.equal(stamp(new Date('2026-12-21T06:30:00Z'), merge({ tz: 'UTC' })).slice(0, 16), '2026-12-21 06:30');
   assert.equal(loadConfig('/nonexistent-dir-x').exists, false);

@@ -1,6 +1,6 @@
 {
   "name": "context-trim",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Guide for trimming CLAUDE.md, memory and STATUS",
   "license": "MIT",
   "author": { "name": "rodneypantonial" }

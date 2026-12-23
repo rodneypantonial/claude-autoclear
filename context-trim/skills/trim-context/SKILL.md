@@ -11,7 +11,7 @@ Measure first (`wc -c`), then move text, never delete facts that have no other h
 - **CLAUDE.md**: standing rules only, about 8 KB at most. It is read on every turn, so each byte is paid every turn. Details go to `docs/<topic>.md` behind one index line each (a `docs/index.md` that you grep, not read).
 - **Memory**: handoffs only (state of running work, open loops, half-done steps, decisions). Rules do not belong there: put them in hooks, docs or agent definitions, where they are enforced or read on demand.
 - **MEMORY.md**: a one-line-per-entry index, 4 KB at most. It is injected into every prompt.
-- **handoff-live.md**: 4 KB at most. Only the auto-clear line, loops, running agents, half-done steps, newest decisions not in the status file. Never repeat the status file.
+- **handoff-live.md**: 8 KB at most. Only the auto-clear line, loops, running agents, half-done steps, newest decisions not in the status file. Never repeat the status file.
 - **STATUS.md**: 12 KB at most. It is read in full on every resume. Keep exactly one current block; copy the old file to an archive first, then rewrite.
 
 ## Moving text
